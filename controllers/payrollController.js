@@ -135,3 +135,47 @@ export const calcNetPay = async (req, res) => {
 
   res.json({ gross, tax, social, deductions, net });
 };
+
+// Detect Anomaly
+export const detectAnomalies = async (req, res) => {
+  try {
+    const payrolls = await Payroll.find();
+
+    const anomalies = payrolls.filter((p) => {
+      const gross = p.salary + p.bonus;
+
+      // Use default tax and social security percentages
+      const taxPercent = 10; // default 10%
+      const ssPercent = 5; // default 5%
+
+      const tax = (gross * taxPercent) / 100;
+      const social = (gross * ssPercent) / 100;
+      const net = gross - tax - social - p.deductions;
+
+      // Rule 1: deductions too high
+      if (p.deductions > gross * 0.5) return true;
+
+      // Rule 2: net pay negative
+      if (net < 0) return true;
+
+      // Rule 3: salary unusually high or low (compare to department avg)
+      const deptPayrolls = payrolls.filter(
+        (x) => x.department === p.department
+      );
+      const avgSalary =
+        deptPayrolls.reduce((sum, x) => sum + x.salary, 0) /
+        deptPayrolls.length;
+      if (p.salary < avgSalary * 0.5 || p.salary > avgSalary * 2) return true;
+
+      // Rule 4: bonus unusually high
+      if (p.bonus > p.salary * 0.5) return true;
+
+      return false; // no anomaly
+    });
+
+    res.json({ anomalies });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+};

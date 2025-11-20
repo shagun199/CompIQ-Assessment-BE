@@ -5,6 +5,7 @@ import {
   updatePayroll,
   deletePayroll,
   calcNetPay,
+  detectAnomalies,
 } from "../controllers/payrollController.js";
 import { auth } from "../middleware/authMiddleware.js";
 
@@ -15,5 +16,6 @@ router.get("/", auth(["admin", "employee"]), getPayrolls);
 router.put("/:id", auth(["admin"]), updatePayroll);
 router.delete("/:id", auth(["admin"]), deletePayroll);
 router.post("/netpay", auth(["admin", "employee"]), calcNetPay);
+router.get("/anomalies", auth(["admin"]), detectAnomalies);
 
 export default router;
