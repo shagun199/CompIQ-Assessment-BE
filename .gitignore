@@ -1,0 +1,21 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.DS_Store
+dist/
+build/
+coverage/
+*.log
+*.tgz
+.vscode/
+
+# IDE specific files
+.idea/
+*.iml
+
+# Operating system specific files
+.DS_Store
+Thumbs.db
