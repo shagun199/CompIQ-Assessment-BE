@@ -48,3 +48,9 @@ This is the backend for CompIQ, a payroll management system. It provides a RESTf
 - `PORT`: The port on which the server will run.
 - `MONGO_URI`: The connection string for the MongoDB database.
 - `JWT_SECRET`: The secret key for signing JWT tokens.
+
+## Credentials
+
+- By default I have disabled the admin option to prevent any one from being an admin.
+
+- Admin creds - shagun199@gmail.com - Real@1902.
